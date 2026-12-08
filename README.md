@@ -7,27 +7,22 @@ My dotfiles
 
 ### Bash
 ```bash
-wget https://raw.githubusercontent.com/joestr/dotfiles/master/bash/.bashrc -O ~/.bashrc
-wget https://raw.githubusercontent.com/joestr/dotfiles/master/bash/.bash_login -O ~/.bash_login
-wget https://raw.githubusercontent.com/joestr/dotfiles/master/bash/.bash_aliases -O ~/.bash_aliases
-wget https://raw.githubusercontent.com/joestr/dotfiles/master/bash/.bash_logout -O ~/.bash_logout
-mkdir -p ~/.local/share/joestr-dotfiles
-wget https://raw.githubusercontent.com/joestr/dotfiles/master/bash/joel.bash -O ~/.local/share/joestr-dotfiles/joel.bash
+INSTALLPATH="$HOME"
+#INSTALLPATH="/etc/skel"
+wget -q --show-progress https://raw.githubusercontent.com/joestr/dotfiles/master/bash/.bashrc -O $INSTALLPATH/.bashrc
+wget -q --show-progress https://raw.githubusercontent.com/joestr/dotfiles/master/bash/.bash_login -O $INSTALLPATH/.bash_login
+wget -q --show-progress https://raw.githubusercontent.com/joestr/dotfiles/master/bash/.bash_aliases -O $INSTALLPATH/.bash_aliases
+wget -q --show-progress https://raw.githubusercontent.com/joestr/dotfiles/master/bash/.bash_logout -O $INSTALLPATH/.bash_logout
+mkdir -p $INSTALLPATH/.local/share/joestr-dotfiles
+wget -q --show-progress https://raw.githubusercontent.com/joestr/dotfiles/master/bash/joel.bash -O $INSTALLPATH/.local/share/joestr-dotfiles/joel.bash
+# Vim
+wget -q --show-progress https://raw.githubusercontent.com/joestr/dotfiles/master/vim/.vimrc -O $INSTALLPATH/.vimrc
+# Nano
+wget -q --show-progress https://raw.githubusercontent.com/joestr/dotfiles/master/nano/.nanorc -O $INSTALLPATH/.nanorc
+# Codewhale
+mkdir -p $INSTALLPATH/.codewhale
+wget -q --show-progress https://raw.githubusercontent.com/joestr/dotfiles/master/codewhale/config.toml -O $INSTALLPATH/.codewhale/config.toml
 ```
-
-### CodeWhale
-```bash
-mkdir -p ~/.codewhale
-wget https://raw.githubusercontent.com/joestr/dotfiles/master/codewhale/config.toml -O ~/.codewhale/config.toml
-```
-
-### Nano
-`wget https://raw.githubusercontent.com/joestr/dotfiles/master/nano/.nanorc -O ~/.nanorc`
-
-### Vim
-`wget https://raw.githubusercontent.com/joestr/dotfiles/master/vim/.vimrc -O ~/.vimrc`
-
-For `skel`use `cd /etc/skel` first.
 
 ## Windows 11
 
@@ -41,4 +36,13 @@ New-Item -ItemType Directory -Path "${env:USERPROFILE}\Documents\PowerShell\" -E
 Invoke-WebRequest -Method Get `
  -Uri "https://raw.githubusercontent.com/joestr/dotfiles/master/powershell/Microsoft.PowerShell_profile.ps1" `
  -OutFile "${env:USERPROFILE}\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"
+# Vim
+Invoke-WebRequest -Method Get `
+ -Uri "https://raw.githubusercontent.com/joestr/dotfiles/master/vim/.vimrc" `
+ -OutFile "${env:USERPROFILE}\.vimrc"
+# Codewhale
+New-Item -Type Directory -Path "${env:USERPROFILE}\.codewhale"
+Invoke-WebRequest -Method Get `
+ -Uri "https://raw.githubusercontent.com/joestr/dotfiles/master/codewhale/config.toml" `
+ -OutFile "${env:USERPROFILE}\.codewhale\config.toml"
 ```
